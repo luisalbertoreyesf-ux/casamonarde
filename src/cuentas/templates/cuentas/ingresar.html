@@ -1,0 +1,13 @@
+{% extends "cuentas/base_acceso.html" %}
+{% block titulo %}Ingresar | Panel Casa Monarde{% endblock %}
+{% block contenido %}
+<h1 class="h4">Ingresar al panel</h1>
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "cuentas/_errores.html" %}
+  {% include "cuentas/_campo.html" with campo=form.username %}
+  {% include "cuentas/_campo.html" with campo=form.password %}
+  <button class="btn btn-primary w-100">Ingresar</button>
+</form>
+{% endblock %}

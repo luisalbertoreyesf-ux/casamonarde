@@ -1,0 +1,6 @@
+<a href="{% url 'web:portada' %}" target="_blank" rel="noopener">Ver sitio web</a>
+<a href="{% url 'panel:cuenta' %}">{{ request.user }}</a>
+<form method="post" action="{% url 'panel:salir' %}">
+  {% csrf_token %}
+  <button class="btn btn-sm btn-outline-secondary">Salir</button>
+</form>

@@ -1,0 +1,12 @@
+{% extends "panel/base.html" %}
+{% block pagina %}Cambiar contraseña{% endblock %}
+{% block contenido %}
+<h1 class="h3">Cambiar contraseña</h1>
+<form method="post" class="formulario">
+  {% csrf_token %}
+  {% include "cuentas/_errores.html" %}
+  {% for campo in form %}{% include "cuentas/_campo.html" %}{% endfor %}
+  <button class="btn btn-primary">Guardar contraseña</button>
+  <a class="btn btn-link" href="{% url 'panel:cuenta' %}">Cancelar</a>
+</form>
+{% endblock %}

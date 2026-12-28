@@ -1,0 +1,6 @@
+{% extends "panel/base.html" %}
+{% block contenido %}
+<h1 class="h3">Hola, {{ request.user }}</h1>
+<p class="text-secondary">Tu rol es {{ request.user.rol }}.</p>
+<p>El acceso ya funciona. Los módulos del menú se irán habilitando por fases.</p>
+{% endblock %}

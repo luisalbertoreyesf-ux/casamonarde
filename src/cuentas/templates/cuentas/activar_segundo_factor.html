@@ -1,0 +1,24 @@
+{% extends "cuentas/base_acceso.html" %}
+{% block titulo %}Activar segundo factor | Panel Casa Monarde{% endblock %}
+{% block contenido %}
+<h1 class="h4">Activa el segundo factor</h1>
+<p>El panel pide un código de tu teléfono además de la contraseña.</p>
+<ol class="ps-3">
+  <li>Abre una aplicación como Google Authenticator o Microsoft Authenticator.</li>
+  <li>Agrega una cuenta y escanea este código QR.</li>
+  <li>Escribe aquí los 6 dígitos que muestra la aplicación.</li>
+</ol>
+<img class="qr" src="{{ qr }}" alt="Código QR para la aplicación. La clave manual está más abajo.">
+<details class="mb-3">
+  <summary>No puedo escanear el código</summary>
+  <p class="mt-2 mb-1">Escribe esta clave en la aplicación:</p>
+  <code class="clave">{{ clave }}</code>
+</details>
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "cuentas/_campo.html" with campo=form.codigo %}
+  <button class="btn btn-primary w-100">Activar</button>
+</form>
+{% include "cuentas/_salir.html" %}
+{% endblock %}

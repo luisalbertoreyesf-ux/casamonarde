@@ -1,0 +1,48 @@
+# Preview: https://localhost:8443/sistemas/casamonarde/
+# Usa la imagen final, con Caddy, HTTPS y subruta. Tiene su propia base de datos.
+name: casamonarde-preview
+
+services:
+  app:
+    build: { context: ., target: final }
+    image: casamonarde:preview
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Falta el archivo .env. Ejecuta make iniciar}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DEBUG: "0"
+      APP_PREFIX: /sistemas/casamonarde
+      ALLOWED_HOSTS: localhost
+      CSRF_TRUSTED_ORIGINS: https://localhost:8443
+      PUBLIC_BASE_URL: https://localhost:8443/sistemas/casamonarde
+      HTTPS_ONLY: "1"
+      INDEXABLE: "0"
+    mem_limit: 512m
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: postgres:18.7-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+    environment:
+      POSTGRES_DB: casamonarde
+      POSTGRES_USER: casamonarde
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    mem_limit: 384m
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U casamonarde"]
+      interval: 3s
+      retries: 20
+
+  caddy:
+    image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+    ports: ["127.0.0.1:8443:443"]
+    mem_limit: 128m
+    volumes:
+      - ./deploy/Caddyfile.preview:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on:
+      app: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  caddy:

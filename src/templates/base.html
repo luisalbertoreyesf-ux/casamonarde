@@ -1,0 +1,14 @@
+{% load static %}<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Casa Monarde{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/logo.png' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/casamonarde.css' %}">
+</head>
+<body class="{% block clase %}{% endblock %}">
+{% block cuerpo %}{% endblock %}
+</body>
+</html>

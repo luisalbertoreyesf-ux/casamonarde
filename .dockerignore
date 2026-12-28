@@ -1,0 +1,8 @@
+*
+!src
+!deploy/healthcheck.py
+!requirements.txt
+!requirements-dev.txt
+**/__pycache__
+**/.ruff_cache
+src/staticfiles

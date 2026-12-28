@@ -1,0 +1,28 @@
+{% extends "panel/base.html" %}
+{% block pagina %}Accesos{% endblock %}
+{% block contenido %}
+<h1 class="h3">Accesos al panel</h1>
+<p class="text-secondary">Ingresos, intentos fallidos y cambios de seguridad, del más reciente al más antiguo.</p>
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>Fecha</th><th>Usuario</th><th>Evento</th><th>IP</th></tr></thead>
+    <tbody>
+      {% for registro in pagina %}
+      <tr>
+        <td class="text-nowrap">{{ registro.fecha|date:"d-m-Y H:i:s" }}</td>
+        <td>{{ registro.usuario }}</td>
+        <td>{{ registro.get_evento_display }}</td>
+        <td>{{ registro.ip|default:"Servidor" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if pagina.has_other_pages %}
+<nav aria-label="Páginas" class="d-flex align-items-center gap-3">
+  {% if pagina.has_previous %}<a href="?pagina={{ pagina.previous_page_number }}">Más recientes</a>{% endif %}
+  <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+  {% if pagina.has_next %}<a href="?pagina={{ pagina.next_page_number }}">Más antiguos</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

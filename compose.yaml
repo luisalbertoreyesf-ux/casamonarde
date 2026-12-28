@@ -1,0 +1,26 @@
+# Desarrollo: http://localhost:8010/
+name: casamonarde
+
+services:
+  app:
+    build: { context: ., target: dev }
+    env_file: .env
+    ports: ["127.0.0.1:8010:8000"]
+    volumes: ["./src:/app"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: postgres:18.7-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+    environment:
+      POSTGRES_DB: casamonarde
+      POSTGRES_USER: casamonarde
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Falta el archivo .env. Ejecuta make iniciar}
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U casamonarde"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  pgdata:

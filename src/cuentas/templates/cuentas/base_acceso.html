@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block clase %}acceso{% endblock %}
+{% block cuerpo %}
+<main class="tarjeta-acceso">
+  <img src="{% static 'img/logo.png' %}" alt="Casa Monarde" width="250" height="59">
+  {% block contenido %}{% endblock %}
+</main>
+{% endblock %}

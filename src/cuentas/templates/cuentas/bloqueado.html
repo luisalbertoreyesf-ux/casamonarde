@@ -1,0 +1,7 @@
+{% extends "cuentas/base_acceso.html" %}
+{% block titulo %}Cuenta bloqueada | Panel Casa Monarde{% endblock %}
+{% block contenido %}
+<h1 class="h4">Cuenta bloqueada por ahora</h1>
+<p>Hubo demasiados intentos fallidos. Espera 30 minutos y vuelve a ingresar.</p>
+<a class="btn btn-outline-secondary w-100" href="{% url 'panel:ingresar' %}">Volver al ingreso</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.ruff_cache/
+/src/staticfiles/
+/media/
+/backups/
+*.sql
+*.dump

@@ -1,0 +1,20 @@
+{% extends "panel/base.html" %}
+{% block pagina %}Mi cuenta{% endblock %}
+{% block contenido %}
+<h1 class="h3">Mi cuenta</h1>
+<dl class="datos">
+  <dt>Nombre</dt><dd>{{ request.user.nombre }}</dd>
+  <dt>Usuario</dt><dd>{{ request.user.username }}</dd>
+  <dt>Correo</dt><dd>{{ request.user.email|default:"Sin correo" }}</dd>
+  <dt>Rol</dt><dd>{{ request.user.rol }}</dd>
+  <dt>Último ingreso</dt><dd>{{ request.user.last_login|date:"d-m-Y H:i" }}</dd>
+</dl>
+<h2 class="h5 mt-4">Contraseña</h2>
+<a class="btn btn-outline-secondary" href="{% url 'panel:cambiar_clave' %}">Cambiar contraseña</a>
+<h2 class="h5 mt-4">Códigos de recuperación</h2>
+<p>Te quedan {{ codigos_disponibles }}. Al generar nuevos, los anteriores dejan de servir.</p>
+<form method="post" action="{% url 'panel:renovar_codigos' %}">
+  {% csrf_token %}
+  <button class="btn btn-outline-secondary">Generar códigos nuevos</button>
+</form>
+{% endblock %}

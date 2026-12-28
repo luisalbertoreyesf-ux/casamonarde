@@ -1,0 +1,13 @@
+{% extends "cuentas/base_acceso.html" %}
+{% block titulo %}Segundo factor | Panel Casa Monarde{% endblock %}
+{% block contenido %}
+<h1 class="h4">Código de seguridad</h1>
+<p>Escribe el código de 6 dígitos de tu aplicación. Si no tienes el teléfono, usa un código de recuperación.</p>
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "cuentas/_campo.html" with campo=form.codigo %}
+  <button class="btn btn-primary w-100">Continuar</button>
+</form>
+{% include "cuentas/_salir.html" %}
+{% endblock %}

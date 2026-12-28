@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Página no encontrada{% endblock %}
+{% block clase %}acceso{% endblock %}
+{% block cuerpo %}
+<main class="tarjeta-acceso">
+  <h1 class="h4">Página no encontrada</h1>
+  <p class="mb-0">La dirección no existe o cambió. <a href="{% url 'web:portada' %}">Volver a la portada</a></p>
+</main>
+{% endblock %}

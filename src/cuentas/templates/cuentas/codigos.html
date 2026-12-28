@@ -1,0 +1,10 @@
+{% extends "cuentas/base_acceso.html" %}
+{% block titulo %}Códigos de recuperación | Panel Casa Monarde{% endblock %}
+{% block contenido %}
+<h1 class="h4">Guarda tus códigos de recuperación</h1>
+<p>Sirven para ingresar si pierdes el teléfono. Cada uno funciona una sola vez y <strong>no se volverán a mostrar</strong>.</p>
+<ul class="codigos">
+  {% for codigo in codigos %}<li><code>{{ codigo }}</code></li>{% endfor %}
+</ul>
+<a class="btn btn-primary w-100" href="{{ continuar }}">Ya los guardé</a>
+{% endblock %}
